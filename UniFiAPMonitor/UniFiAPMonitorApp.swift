@@ -7,6 +7,10 @@ struct UniFiAPMonitorApp: App {
     @StateObject private var appState = AppState()
     @State private var showingPreferences = false
     
+    init() {
+        LaunchAtLoginManager.applyDefaultIfNeeded()
+    }
+    
     var body: some Scene {
         MenuBarExtra {
             MenuBarView(showingPreferences: $showingPreferences)

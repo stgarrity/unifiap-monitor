@@ -17,6 +17,7 @@ A1C54D96D8A4A54874B9E80 /* UniFiAPIClient.swift in Sources */ = {isa = PBXBuildF
 A1D61800592F314D63A7C47 /* AccessPoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1A55D6DC823204AC9B2EC7 /* AccessPoint.swift */; };
 		A1708D7EED25454007844D6 /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1CF4E61757D524FBD8F82E /* AppState.swift */; };
 		A164FD6D2BDFA7488799738 /* APCacheManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A16FD4A94335FD4589AC380 /* APCacheManager.swift */; };
+		B7A1C0DE00000000000000A1 /* LaunchAtLoginManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7A1C0DE00000000000000A2 /* LaunchAtLoginManager.swift */; };
 				A1ASSETS0000000000000002 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1ASSETS0000000000000001 /* Assets.xcassets */; };
 		/* End PBXBuildFile section */
 
@@ -34,6 +35,7 @@ A1C1680128AB204DEFBD587 /* UniFiAPIClient.swift */ = {isa = PBXFileReference; la
 A1A55D6DC823204AC9B2EC7 /* AccessPoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccessPoint.swift; sourceTree = "<group>"; };
 		A1CF4E61757D524FBD8F82E /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		A16FD4A94335FD4589AC380 /* APCacheManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APCacheManager.swift; sourceTree = "<group>"; };
+		B7A1C0DE00000000000000A2 /* LaunchAtLoginManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginManager.swift; sourceTree = "<group>"; };
 				A1ASSETS0000000000000001 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		/* End PBXFileReference section */
 
@@ -113,6 +115,7 @@ sourceTree = "<group>";
 				A1000010000000000000001 /* KeychainManager.swift */,
 			A1C1680128AB204DEFBD587 /* UniFiAPIClient.swift */,
 A16FD4A94335FD4589AC380 /* APCacheManager.swift */,
+B7A1C0DE00000000000000A2 /* LaunchAtLoginManager.swift */,
 );
 			path = Services;
 			sourceTree = "<group>";
@@ -196,6 +199,7 @@ A16FD4A94335FD4589AC380 /* APCacheManager.swift */,
 A1D61800592F314D63A7C47 /* AccessPoint.swift in Sources */,
 A1708D7EED25454007844D6 /* AppState.swift in Sources */,
 A164FD6D2BDFA7488799738 /* APCacheManager.swift in Sources */,
+B7A1C0DE00000000000000A1 /* LaunchAtLoginManager.swift in Sources */,
 );
 			runOnlyForDeploymentPostprocessing = 0;
 		};
