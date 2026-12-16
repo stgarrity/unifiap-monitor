@@ -7,6 +7,7 @@ struct AccessPoint: Codable, Identifiable {
     let model: String
     let state: Int
     let adopted: Bool
+    let bssids: [String]
     
     var displayName: String {
         return name.isEmpty ? model : name
@@ -17,7 +18,15 @@ struct AccessPoint: Codable, Identifiable {
     }
     
     var normalizedMAC: String {
-        return mac.replacingOccurrences(of: ":", with: "").lowercased()
+        return AccessPoint.normalize(mac)
+    }
+    
+    var normalizedBSSIDs: [String] {
+        return bssids.map(AccessPoint.normalize)
+    }
+    
+    static func normalize(_ address: String) -> String {
+        return address.replacingOccurrences(of: ":", with: "").lowercased()
     }
     
     enum CodingKeys: String, CodingKey {
@@ -27,15 +36,17 @@ struct AccessPoint: Codable, Identifiable {
         case model
         case state
         case adopted
+        case bssids
     }
     
-    init(id: String, mac: String, name: String, model: String, state: Int, adopted: Bool) {
+    init(id: String, mac: String, name: String, model: String, state: Int, adopted: Bool, bssids: [String] = []) {
         self.id = id
         self.mac = mac
         self.name = name
         self.model = model
         self.state = state
         self.adopted = adopted
+        self.bssids = bssids
     }
     
     init(from decoder: Decoder) throws {
@@ -46,5 +57,6 @@ struct AccessPoint: Codable, Identifiable {
         model = try container.decode(String.self, forKey: .model)
         state = try container.decode(Int.self, forKey: .state)
         adopted = try container.decode(Bool.self, forKey: .adopted)
+        bssids = (try? container.decode([String].self, forKey: .bssids)) ?? []
     }
 }
