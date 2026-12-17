@@ -140,15 +140,17 @@ class UniFiAPIClient: NSObject {
     }
     
     func findAccessPoint(byBSSID bssid: String, accessPoints: [AccessPoint]) -> AccessPoint? {
-        let normalizedBSSID = bssid.replacingOccurrences(of: ":", with: "").lowercased()
+        let normalizedBSSID = AccessPoint.normalize(bssid)
         
-        // First try exact match (fastest path)
-        if let exactMatch = accessPoints.first(where: { $0.normalizedMAC == normalizedBSSID }) {
+        // Exact match against the AP MAC or any BSSID reported by the controller
+        if let exactMatch = accessPoints.first(where: {
+            $0.normalizedMAC == normalizedBSSID || $0.normalizedBSSIDs.contains(normalizedBSSID)
+        }) {
             return exactMatch
         }
         
-        // UniFi APs broadcast multiple BSSIDs (one per SSID), where any octet can differ
-        // Use fuzzy matching to find the best match allowing up to 2 octets to differ
+        // Fallback for caches without BSSIDs: fuzzy match allowing up to 2 octets to differ.
+        // UniFi often alters 3 octets (1st, 4th, last), so this can miss.
         guard normalizedBSSID.count == 12 else {
             return nil
         }
@@ -253,6 +255,11 @@ private struct UniFiDevice: Codable {
     let type: String
     let state: Int
     let adopted: Bool
+    let vapTable: [VAP]?
+    
+    struct VAP: Codable {
+        let bssid: String?
+    }
     
     enum CodingKeys: String, CodingKey {
         case id = "_id"
@@ -262,6 +269,7 @@ private struct UniFiDevice: Codable {
         case type
         case state
         case adopted
+        case vapTable = "vap_table"
     }
     
     func toAccessPoint() -> AccessPoint {
@@ -271,7 +279,8 @@ private struct UniFiDevice: Codable {
             name: name ?? "",
             model: model,
             state: state,
-            adopted: adopted
+            adopted: adopted,
+            bssids: vapTable?.compactMap { $0.bssid } ?? []
         )
     }
 }

@@ -12,6 +12,7 @@ struct PreferencesView: View {
     @State private var alertTitle = ""
     @State private var isTesting = false
     @State private var isUpdatingCache = false
+    @State private var launchAtLogin = LaunchAtLoginManager.isEnabled
     
     var body: some View {
         VStack(spacing: 20) {
@@ -74,6 +75,13 @@ struct PreferencesView: View {
                     }
                     .padding(.vertical, 8)
                 }
+                
+                Section {
+                    Toggle("Launch at login", isOn: Binding(
+                        get: { launchAtLogin },
+                        set: { setLaunchAtLogin($0) }
+                    ))
+                }
             }
             .formStyle(.grouped)
             
@@ -100,7 +108,7 @@ struct PreferencesView: View {
             }
             .padding(.bottom)
         }
-        .frame(width: 500, height: 480)
+        .frame(width: 500, height: 540)
         .onAppear {
             loadCredentials()
         }
@@ -114,6 +122,17 @@ struct PreferencesView: View {
         } message: {
             Text(alertMessage)
         }
+    }
+    
+    private func setLaunchAtLogin(_ enabled: Bool) {
+        do {
+            try LaunchAtLoginManager.setEnabled(enabled)
+        } catch {
+            alertTitle = "Error"
+            alertMessage = "Could not update launch at login: \(error.localizedDescription)"
+            showAlert = true
+        }
+        launchAtLogin = LaunchAtLoginManager.isEnabled
     }
     
     private func loadCredentials() {

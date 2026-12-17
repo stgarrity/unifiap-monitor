@@ -42,6 +42,7 @@ The built app will be in the `build/Release` directory.
 - Monitor UniFi AP status from the menu bar
 - View AP details including clients, uptime, and signal strength
 - Automatic refresh
+- Launches at login (toggle in Preferences)
 - Secure credential storage in macOS Keychain
 
 ## License
